@@ -4,13 +4,24 @@ Ready-to-deploy **official WordPress** on [Railway](https://railway.app).
 
 پروژه آماده برای اجرای **WordPress رسمی** روی Railway.
 
-- Official image `wordpress:latest` / Image رسمی
+- Official image `wordpress:7.2.0-php8.4-apache` / Image رسمی
 - Separate Railway **MySQL** / سرویس MySQL جداگانه
 - **Persistent Volume** at `/var/www/html`
 - Custom domain support / دامنه اختصاصی
 - No VPS required / بدون نیاز به VPS
 - Language is chosen during WordPress install wizard  
   زبان در صفحه نصب وردپرس انتخاب می‌شود
+
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new)
+
+> دکمه بالا داشبورد Railway را باز می‌کند. سپس **New Project → Deploy from GitHub repo** را انتخاب و همین Repository را وصل کنید؛ مراحل کامل MySQL، متغیرها و Volume در ادامه آمده است.
+>
+> The button opens Railway. Choose **New Project → Deploy from GitHub repo**, connect this repository, then follow the MySQL, variables, and volume steps below.
+
+نسخه وردپرس در Dockerfile قفل شده است: `wordpress:7.2.0-php8.4-apache`. برای ارتقا، همین تگ را آگاهانه تغییر دهید و قبل از انتشار روی محیط آزمایشی بررسی کنید.
+
+WordPress is pinned in the Dockerfile as `wordpress:7.2.0-php8.4-apache`. Change that tag deliberately when upgrading and test before production.
 
 ```
 ShMWordPress/
