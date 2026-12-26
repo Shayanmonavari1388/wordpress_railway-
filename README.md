@@ -1,4 +1,16 @@
-# ShMWordPress — WordPress on Railway
+<div align="center">
+
+# WordPress on Railway
+
+**Ready-to-deploy official WordPress on Railway — MySQL, persistent volume, custom domain, no VPS.**
+
+
+| WordPress | PHP | Database | Storage | License |
+| --- | --- | --- | --- | --- |
+| 7.2.0 (pinned) | 8.4 Apache | Railway MySQL | Persistent Volume at `/var/www/html` | MIT (WordPress itself is GPL) |
+
+</div>
+
 
 
 Ready-to-deploy **official WordPress** on [Railway](https://railway.app).
@@ -25,10 +37,13 @@ Ready-to-deploy **official WordPress** on [Railway](https://railway.app).
 WordPress is pinned in the Dockerfile as `wordpress:7.2.0-php8.4-apache`. Change that tag deliberately when upgrading and test before production.
 
 ```
-ShMWordPress/
-├── Dockerfile
+wordpress_railway-/
+├── Dockerfile          # pinned wordpress:7.2.0-php8.4-apache + Apache MPM fix
 ├── .dockerignore
 ├── .gitignore
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── SECURITY.md
 ├── LICENSE
 └── README.md
 ```
@@ -185,6 +200,44 @@ Railway Project
 │   └── Variables: WORDPRESS_DB_* → MySQL
 └── MySQL Service
 ```
+
+## Backup, update, and security / پشتیبان‌گیری، به‌روزرسانی و امنیت
+
+- **Backup:** export the MySQL database from Railway and copy the `/var/www/html` volume (uploads, themes, plugins) before any upgrade. — **پشتیبان:** پیش از هر ارتقا، از دیتابیس MySQL خروجی بگیرید و از Volume مسیر `/var/www/html` کپی نگه دارید.
+- **Update WordPress:** change the pinned tag in the `Dockerfile` deliberately, deploy to a test environment first, then production. — **به‌روزرسانی:** تگ قفل‌شده در `Dockerfile` را آگاهانه تغییر دهید، اول روی محیط آزمایشی و بعد روی اصلی منتشر کنید.
+- **Secrets:** database credentials live only in Railway Variables (`${{MySQL.*}}` references); never commit real passwords to this repository. — **رمزها:** اطلاعات دیتابیس فقط در Variables ریلیوی می‌مانند؛ رمز واقعی را هرگز در ریپو نگذارید.
+- **Hardening:** use a strong WordPress admin password, keep plugins/themes updated, and remove unused plugins. See [`SECURITY.md`](SECURITY.md). — **سخت‌سازی:** رمز مدیر قوی، به‌روزرسانی افزونه و قالب و حذف افزونه‌های بلااستفاده؛ [`SECURITY.md`](SECURITY.md) را ببینید.
+
+## Troubleshooting / عیب‌یابی
+
+| Problem | Fix |
+| --- | --- |
+| `Error establishing a database connection` | Check the four `WORDPRESS_DB_*` variables and that the MySQL service name in `${{MySQL.*}}` matches your service |
+| `More than one MPM loaded` | Keep **Custom Start Command** empty; if it persists, use the start command in the notes above |
+| Uploads disappear after redeploy | The Volume must be mounted at `/var/www/html`; without it the filesystem is ephemeral |
+| Site loads but install wizard repeats | The volume or database was reset; restore from backup before reinstalling |
+
+<div dir="rtl" align="right">
+
+| مشکل | راه‌حل |
+| --- | --- |
+| خطای اتصال به دیتابیس | هر چهار متغیر `WORDPRESS_DB_*` و نام سرویس MySQL در ارجاع‌ها را بررسی کنید |
+| خطای چند MPM | **Custom Start Command** را خالی بگذارید؛ اگر ماند، از دستور بخش نکات استفاده کنید |
+| ناپدیدشدن آپلودها بعد از Deploy | Volume باید روی `/var/www/html` باشد؛ بدون آن فایل‌ها ماندگار نیستند |
+| تکرار صفحه نصب | Volume یا دیتابیس بازنشانی شده است؛ پیش از نصب دوباره از پشتیبان برگردانید |
+
+</div>
+
+## Limitations / محدودیت‌ها
+
+- Railway usage and pricing follow your Railway plan; this template does not include hosting. — هزینه و سقف مصرف تابع پلن Railway شماست و این قالب شامل هاستینگ نیست.
+- WordPress is pinned on purpose; security updates arrive when you bump the tag and redeploy. — وردپرس عمداً قفل شده است؛ به‌روزرسانی امنیتی با تغییر تگ و Deploy دوباره می‌رسد.
+- No release is published for this template; deploy from the `main` branch. — برای این قالب Release منتشر نشده است؛ از شاخه `main` Deploy کنید.
+
+## Documentation / مستندات
+
+- [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
+- Author: **Shayan Monavari — Sh.M Labs** · [shayanmonavari.ir](https://shayanmonavari.ir)
 
 ## License
 
