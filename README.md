@@ -190,7 +190,7 @@ bash -c "a2dismod mpm_event mpm_worker 2>/dev/null || true; rm -f /etc/apache2/m
 
 ---
 
-## Railway layout / ساختار
+## Railway layout
 
 ```
 Railway Project
@@ -201,14 +201,25 @@ Railway Project
 └── MySQL Service
 ```
 
-## Backup, update, and security / پشتیبان‌گیری، به‌روزرسانی و امنیت
+## Backup, update, and security
 
-- **Backup:** export the MySQL database from Railway and copy the `/var/www/html` volume (uploads, themes, plugins) before any upgrade. — **پشتیبان:** پیش از هر ارتقا، از دیتابیس MySQL خروجی بگیرید و از Volume مسیر `/var/www/html` کپی نگه دارید.
-- **Update WordPress:** change the pinned tag in the `Dockerfile` deliberately, deploy to a test environment first, then production. — **به‌روزرسانی:** تگ قفل‌شده در `Dockerfile` را آگاهانه تغییر دهید، اول روی محیط آزمایشی و بعد روی اصلی منتشر کنید.
-- **Secrets:** database credentials live only in Railway Variables (`${{MySQL.*}}` references); never commit real passwords to this repository. — **رمزها:** اطلاعات دیتابیس فقط در Variables ریلیوی می‌مانند؛ رمز واقعی را هرگز در ریپو نگذارید.
-- **Hardening:** use a strong WordPress admin password, keep plugins/themes updated, and remove unused plugins. See [`SECURITY.md`](SECURITY.md). — **سخت‌سازی:** رمز مدیر قوی، به‌روزرسانی افزونه و قالب و حذف افزونه‌های بلااستفاده؛ [`SECURITY.md`](SECURITY.md) را ببینید.
+- **Backup:** export the MySQL database from Railway and copy the `/var/www/html` volume (uploads, themes, plugins) before any upgrade.
+- **Update WordPress:** change the pinned tag in the `Dockerfile` deliberately, deploy to a test environment first, then production.
+- **Secrets:** database credentials live only in Railway Variables (`${{MySQL.*}}` references); never commit real passwords to this repository.
+- **Hardening:** use a strong WordPress admin password, keep plugins/themes updated, and remove unused plugins. See [`SECURITY.md`](SECURITY.md).
 
-## Troubleshooting / عیب‌یابی
+<div dir="rtl" lang="fa">
+
+## پشتیبان‌گیری، به‌روزرسانی و امنیت
+
+- **پشتیبان:** پیش از هر ارتقا، از دیتابیس MySQL خروجی بگیرید و از Volume مسیر `/var/www/html` کپی نگه دارید.
+- **به‌روزرسانی:** تگ قفل‌شده در `Dockerfile` را آگاهانه تغییر دهید، اول روی محیط آزمایشی و بعد روی اصلی منتشر کنید.
+- **رمزها:** اطلاعات دیتابیس فقط در Variables ریلیوی می‌مانند؛ رمز واقعی را هرگز در ریپو نگذارید.
+- **سخت‌سازی:** رمز مدیر قوی، به‌روزرسانی افزونه و قالب و حذف افزونه‌های بلااستفاده؛ [`SECURITY.md`](SECURITY.md) را ببینید.
+
+</div>
+
+## Troubleshooting
 
 | Problem | Fix |
 | --- | --- |
@@ -228,16 +239,26 @@ Railway Project
 
 </div>
 
-## Limitations / محدودیت‌ها
+## Limitations
 
-- Railway usage and pricing follow your Railway plan; this template does not include hosting. — هزینه و سقف مصرف تابع پلن Railway شماست و این قالب شامل هاستینگ نیست.
-- WordPress is pinned on purpose; security updates arrive when you bump the tag and redeploy. — وردپرس عمداً قفل شده است؛ به‌روزرسانی امنیتی با تغییر تگ و Deploy دوباره می‌رسد.
-- No release is published for this template; deploy from the `main` branch. — برای این قالب Release منتشر نشده است؛ از شاخه `main` Deploy کنید.
+- Railway usage and pricing follow your Railway plan; this template does not include hosting.
+- WordPress is pinned on purpose; security updates arrive when you bump the tag and redeploy.
+- No release is published for this template; deploy from the `main` branch.
 
-## Documentation / مستندات
+<div dir="rtl" lang="fa">
+
+## محدودیت‌ها
+
+- هزینه و سقف مصرف تابع پلن Railway شماست و این قالب شامل هاستینگ نیست.
+- وردپرس عمداً قفل شده است؛ به‌روزرسانی امنیتی با تغییر تگ و Deploy دوباره می‌رسد.
+- برای این قالب Release منتشر نشده است؛ از شاخه `main` Deploy کنید.
+
+</div>
+
+## Documentation
 
 - [CHANGELOG.md](CHANGELOG.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [LICENSE](LICENSE)
-- Author: **Shayan Monavari — Sh.M Labs** · [shayanmonavari.ir](https://shayanmonavari.ir)
+- Author: **Shayan Monavari — Sh.M** · [shayanmonavari.ir](https://shayanmonavari.ir)
 
 ## License
 
