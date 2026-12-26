@@ -48,6 +48,32 @@ wordpress_railway-/
 └── README.md
 ```
 
+## Download
+
+Clone this repository, or download the source ZIP from the green **Code** button:
+
+```bash
+git clone https://github.com/Shayanmonavari1388/wordpress_railway-.git
+cd wordpress_railway-
+```
+
+There is nothing to install locally: the `Dockerfile` is deployed on Railway, as described in the English deploy steps below.
+
+<div dir="rtl" lang="fa">
+
+## دانلود
+
+این مخزن را clone کنید یا ZIP سورس را از دکمه‌ی سبز **Code** بگیرید:
+
+```bash
+git clone https://github.com/Shayanmonavari1388/wordpress_railway-.git
+cd wordpress_railway-
+```
+
+نصب محلی لازم نیست: فایل `Dockerfile` روی Railway مستقر می‌شود؛ مراحل در بخش فارسی ادامه آمده است.
+
+</div>
+
 ---
 
 ## فارسی
